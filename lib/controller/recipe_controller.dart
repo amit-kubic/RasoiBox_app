@@ -1,15 +1,41 @@
-import '../services/api_service.dart';
+import 'package:recipe/services/api_service.dart';
+
 import '../model/recipe_model.dart';
 
 class RecipeController {
-  final ApiService _apiService = ApiService();
+  final ApiService api = ApiService();
 
-  Future<List<Recipe>> fetchRecipes() async {
-    final data = await _apiService.fetchRecipes(limit: 20);
-    return data.map<Recipe>((json) => Recipe.fromJson(json)).toList();
+  Future<Map<String, dynamic>> fetchRecipes({
+    int page = 1,
+    int limit = 10,
+    String? tag,
+    String? sort,
+  }) async {
+    int skip = (page - 1) * limit;
+
+    final response = await api.fetchRecipes(
+      limit: limit,
+      skip: skip,
+      tag: tag,
+      sort: sort,
+    );
+
+    List<Recipe> recipes = (response["recipes"] as List)
+        .map((e) => Recipe.fromJson(e))
+        .toList();
+
+    return {"recipes": recipes, "total": response["total"]};
   }
 
-  Future<void> addRecipe(Map<String, dynamic> data) async {
-    await _apiService.addRecipe(data);
+  Future<void> addRecipe(Recipe recipe) async {
+    await api.addRecipe(recipe.toJson());
+  }
+
+  Future<void> updateRecipe(int id, Recipe recipe) async {
+    await api.updateRecipe(id, recipe.toJson());
+  }
+
+  Future<void> deleteRecipe(Recipe recipe) async {
+    await api.deleteRecipe(recipe.id);
   }
 }

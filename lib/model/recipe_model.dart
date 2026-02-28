@@ -58,4 +58,25 @@ class Recipe {
       tags: List<String>.from(json['tags'] ?? []),
     );
   }
+
+  // ✅ Convert Recipe object back to JSON
+  Map<String, dynamic> toJson() {
+    return {
+      'id': id,
+      'name': title,
+      'images': images,
+      'rating': rating,
+      'mealType': mealType,
+      'ingredients': ingredients,
+      'instructions': instructions,
+      'prepTimeMinutes': prepTimeMinutes,
+      'cookTimeMinutes': cookTimeMinutes,
+      'servings': servings,
+      'difficulty': difficulty,
+      'cuisine': cuisine,
+      'caloriesPerServing': caloriesPerServing,
+      'tags': tags,
+      'isFavorite': isFavorite,
+    };
+  }
 }
