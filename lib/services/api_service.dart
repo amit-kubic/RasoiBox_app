@@ -3,6 +3,22 @@ import 'package:http/http.dart' as http;
 
 class ApiService {
   final String baseUrl = "https://dummyjson.com/recipes";
+  Future<Map<String, dynamic>> login({
+    required String username,
+    required String password,
+  }) async {
+    final response = await http.post(
+      Uri.parse("https://dummyjson.com/auth/login"),
+      headers: {"Content-Type": "application/json"},
+      body: jsonEncode({"username": username, "password": password}),
+    );
+
+    if (response.statusCode == 200) {
+      return jsonDecode(response.body);
+    } else {
+      throw Exception("Login failed");
+    }
+  }
 
   // Fetch recipes with optional tag and sort
   Future<Map<String, dynamic>> fetchRecipes({

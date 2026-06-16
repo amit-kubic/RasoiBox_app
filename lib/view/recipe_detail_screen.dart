@@ -60,7 +60,8 @@ $apkLink
       setState(() {
         recipe = updatedRecipe;
       });
-      Navigator.pop(context, updatedRecipe); // pass back to dashboard
+      // ignore: use_build_context_synchronously
+      Navigator.pop(context, updatedRecipe);
     }
   }
 

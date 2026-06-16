@@ -1,6 +1,86 @@
+import 'dart:convert';
+import 'package:http/http.dart' as http;
+import 'package:recipe/model/recipe_model.dart';
+import 'package:shared_preferences/shared_preferences.dart';
 import 'package:recipe/services/api_service.dart';
 
-import '../model/recipe_model.dart';
+class AuthController {
+  final ApiService api = ApiService();
+
+  Future<bool> login(String username, String password) async {
+    try {
+      final data = await api.login(username: username, password: password);
+
+      final prefs = await SharedPreferences.getInstance();
+      await prefs.setString("accessToken", data["accessToken"]);
+
+      await prefs.setString("refreshToken", data["refreshToken"]);
+
+      await prefs.setString("username", data["username"]);
+
+      print(
+        "======================================== TOKEN SAVED =========================================",
+      );
+      print("ACCESS TOKEN: ${data["accessToken"]}");
+      print("REFRESH TOKEN: ${data["refreshToken"]}");
+      print(
+        "============================================================================================",
+      );
+
+      return true;
+    } catch (e) {
+      print("Login Error: $e");
+      return false;
+    }
+  }
+
+  Future<bool> isLoggedIn() async {
+    final prefs = await SharedPreferences.getInstance();
+    return prefs.getString("accessToken") != null;
+  }
+
+  Future<bool> refreshAccessToken() async {
+    try {
+      final prefs = await SharedPreferences.getInstance();
+      String? refreshToken = prefs.getString("refreshToken");
+
+      if (refreshToken == null) return false;
+
+      final response = await http.post(
+        Uri.parse("https://dummyjson.com/auth/refresh"),
+        headers: {"Content-Type": "application/json"},
+        body: jsonEncode({"refreshToken": refreshToken}),
+      );
+
+      if (response.statusCode == 200) {
+        final data = jsonDecode(response.body);
+
+        await prefs.setString("accessToken", data["accessToken"]);
+        await prefs.setString("refreshToken", data["refreshToken"]);
+
+        print(" TOKEN REFRESHED SUCCESSFULLY");
+        return true;
+      } else {
+        print(" REFRESH FAILED");
+        return false;
+      }
+    } catch (e) {
+      print("Refresh Error: $e");
+      return false;
+    }
+  }
+
+  Future<String?> getAccessToken() async {
+    final prefs = await SharedPreferences.getInstance();
+    return prefs.getString("accessToken");
+  }
+
+  Future<void> logout() async {
+    final prefs = await SharedPreferences.getInstance();
+    await prefs.clear();
+    print(" LOGGED OUT");
+  }
+}
 
 class RecipeController {
   final ApiService api = ApiService();

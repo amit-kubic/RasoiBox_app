@@ -206,6 +206,7 @@ class _AddRecipeScreenState extends State<AddRecipeScreen> {
 
               // DIFFICULTY
               DropdownButtonFormField<String>(
+                // ignore: deprecated_member_use
                 value: selectedDifficulty,
                 decoration: const InputDecoration(labelText: "Difficulty"),
                 items: difficultyList
@@ -222,6 +223,7 @@ class _AddRecipeScreenState extends State<AddRecipeScreen> {
 
               // MEAL TYPE
               DropdownButtonFormField<String>(
+                // ignore: deprecated_member_use
                 value: selectedMealType,
                 decoration: const InputDecoration(labelText: "Meal Type"),
                 items: mealTypeList
@@ -238,6 +240,7 @@ class _AddRecipeScreenState extends State<AddRecipeScreen> {
 
               // SERVINGS
               DropdownButtonFormField<String>(
+                // ignore: deprecated_member_use
                 value: selectedServing,
                 decoration: const InputDecoration(labelText: "Servings"),
                 items: servingList

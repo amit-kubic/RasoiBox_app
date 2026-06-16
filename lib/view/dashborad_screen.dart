@@ -1,7 +1,11 @@
+// ignore_for_file: deprecated_member_use
+
 import 'dart:io';
 import 'package:flutter/material.dart';
+import 'package:recipe/view/login.dart';
 import 'package:recipe/view/recipe_detail_screen.dart';
 import 'package:recipe/view/widgets/rating_stars.dart';
+import 'package:shared_preferences/shared_preferences.dart';
 import '../controller/recipe_controller.dart';
 import '../model/recipe_model.dart';
 import 'add_recipe_screen.dart' as addScreen;
@@ -67,7 +71,8 @@ class _DashboardScreenState extends State<DashboardScreen> {
     final newRecipe = await Navigator.push(
       context,
       MaterialPageRoute(
-        builder: (context) =>addScreen.AddRecipeScreen(onRecipeAdded: (recipe) {}),
+        builder: (context) =>
+            addScreen.AddRecipeScreen(onRecipeAdded: (recipe) {}),
       ),
     );
 
@@ -83,7 +88,8 @@ class _DashboardScreenState extends State<DashboardScreen> {
     final updatedRecipe = await Navigator.push(
       context,
       MaterialPageRoute(
-        builder: (_) => addScreen.AddRecipeScreen(recipe: recipe, onRecipeAdded: (r) {}),
+        builder: (_) =>
+            addScreen.AddRecipeScreen(recipe: recipe, onRecipeAdded: (r) {}),
       ),
     );
 
@@ -160,6 +166,7 @@ class _DashboardScreenState extends State<DashboardScreen> {
     return Scaffold(
       appBar: AppBar(
         title: const Text("Rasoi Box"),
+
         actions: [
           IconButton(
             icon: const Icon(Icons.search),
@@ -191,6 +198,18 @@ class _DashboardScreenState extends State<DashboardScreen> {
             itemBuilder: (_) => sortOptions
                 .map((e) => PopupMenuItem(value: e, child: Text(e)))
                 .toList(),
+          ),
+          IconButton(
+            icon: Icon(Icons.logout),
+            onPressed: () async {
+              final prefs = await SharedPreferences.getInstance();
+              await prefs.remove("token");
+
+              Navigator.pushReplacement(
+                context,
+                MaterialPageRoute(builder: (context) => LoginScreen()),
+              );
+            },
           ),
         ],
       ),
@@ -250,9 +269,10 @@ class _DashboardScreenState extends State<DashboardScreen> {
                                       final result = await Navigator.push(
                                         context,
                                         MaterialPageRoute(
-                                          builder: (_) => detailScreen.RecipeDetailScreen (
-                                            recipe: recipe,
-                                          ),
+                                          builder: (_) =>
+                                              detailScreen.RecipeDetailScreen(
+                                                recipe: recipe,
+                                              ),
                                         ),
                                       );
 
@@ -470,6 +490,7 @@ class _DashboardScreenState extends State<DashboardScreen> {
                                             ]
                                           : [
                                               BoxShadow(
+                                                // ignore: duplicate_ignore
                                                 color: Colors.grey.withOpacity(
                                                   0.2,
                                                 ),
